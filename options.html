@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabTidy Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <h1>TabTidy Settings</h1>
+    <i class="material-icons" id="closeBtn">close</i>
+  </div>
+
+  <div class="content">
+    <div class="settings-section">
+      <h2 class="section-title">
+        <i class="material-icons">notifications</i>
+        Reminders
+      </h2>
+      
+      <div class="settings-card">
+        <div class="setting-item">
+          <div class="setting-label">
+            Enable Tab Reminders
+            <label class="toggle-switch">
+              <input type="checkbox" id="enableRemindersToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-description">
+            Receive notifications when you have too many tabs open.
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            Reminder Interval
+          </div>
+          <div class="setting-description">
+            How often to send tab reminders.
+          </div>
+          <div class="range-container">
+            <input type="range" class="range-field" id="reminderIntervalRange" min="15" max="240" step="15" value="60">
+            <div class="range-value" id="reminderIntervalValue">60 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="section-title">
+        <i class="material-icons">category</i>
+        Tab Categorization
+      </h2>
+      
+      <div class="settings-card">
+        <div class="setting-item">
+          <div class="setting-label">
+            Auto-Categorize Tabs
+            <label class="toggle-switch">
+              <input type="checkbox" id="enableAutoCategorizationToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-description">
+            Automatically categorize new tabs using AI.
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            AI API Key
+          </div>
+          <div class="setting-description">
+            Enter your OpenAI API key for enhanced categorization.
+          </div>
+          <div class="api-key-container">
+            <input type="password" class="input-field" id="apiKeyInput" placeholder="sk-...">
+            <button class="visibility-toggle" id="apiKeyVisibilityToggle">
+              <i class="material-icons">visibility</i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            Custom Categories
+          </div>
+          <div class="setting-description">
+            Add or remove tab categories.
+          </div>
+          <div class="categories-container" id="categoriesContainer">
+            <!-- Categories will be populated here -->
+          </div>
+          <div class="add-category-container">
+            <input type="text" class="input-field add-category-input" id="addCategoryInput" placeholder="Add new category">
+            <button class="btn-icon" id="addCategoryBtn">
+              <i class="material-icons">add</i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="section-title">
+        <i class="material-icons">archive</i>
+        Archiving
+      </h2>
+      
+      <div class="settings-card">
+        <div class="setting-item">
+          <div class="setting-label">
+            Auto-Archive Old Tabs
+            <label class="toggle-switch">
+              <input type="checkbox" id="enableAutoArchiveToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-description">
+            Automatically archive tabs that haven't been accessed recently.
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            Archive After
+          </div>
+          <div class="setting-description">
+            Archive tabs that haven't been accessed for this many days.
+          </div>
+          <div class="range-container">
+            <input type="range" class="range-field" id="autoArchiveDaysRange" min="1" max="30" step="1" value="7">
+            <div class="range-value" id="autoArchiveDaysValue">7 days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="section-title">
+        <i class="material-icons">sync</i>
+        Sync & Backup
+      </h2>
+      
+      <div class="settings-card">
+        <div class="setting-item">
+          <div class="setting-label">
+            Cross-Device Sync
+          </div>
+          <div class="setting-description">
+            Sync your tabs and settings across all your devices.
+          </div>
+          <div class="setting-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="enableSyncToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            Export Data
+          </div>
+          <div class="setting-description">
+            Download a backup of your archived tabs and settings.
+          </div>
+          <button class="btn btn-secondary" id="exportDataBtn">
+            <i class="material-icons">download</i>
+            Export Data
+          </button>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">
+            Import Data
+          </div>
+          <div class="setting-description">
+            Restore your archived tabs and settings from a backup.
+          </div>
+          <input type="file" id="importFileInput" style="display: none;" accept=".json">
+          <button class="btn btn-secondary" id="importDataBtn">
+            <i class="material-icons">upload</i>
+            Import Data
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-secondary" id="resetBtn">Reset to Defaults</button>
+      <button class="btn" id="saveBtn">Save Settings</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

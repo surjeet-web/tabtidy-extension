@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "TabTidy - AI-Powered Tab Manager",
+    "version": "1.0.0",
+    "description": "Auto-categorize tabs, get reminders, and archive old tabs with AI-powered tab management.",
+    "permissions": [
+      "tabs",
+      "storage",
+      "alarms",
+      "notifications",
+      "activeTab",
+      "scripting"
+    ],
+    "host_permissions": [
+      "https://api.openai.com/*"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "TabTidy",
+      "default_icon": {
+        "16": "icons/medium_16x16.png",
+        "32": "icons/medium_32x32.png",
+        "48": "icons/medium_48x48.png",
+        "128": "icons/medium_128x128.png"
+      }
+    },
+    "icons": {
+      "16": "icons/medium_16x16.png",
+      "32": "icons/medium_32x32.png",
+      "48": "icons/medium_48x48.png",
+      "128": "icons/medium_128x128.png"
+    },
+    "options_page": "options.html",
+    "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
+    }
+  }
+  

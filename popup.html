@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabTidy - AI-Powered Tab Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <h1>TabTidy</h1>
+    <i class="material-icons" id="settingsBtn">settings</i>
+  </div>
+
+  <div class="content">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-value" id="totalTabs">0</div>
+        <div class="stat-label">Open Tabs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="archivedTabs">0</div>
+        <div class="stat-label">Archived</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="categoriesCount">0</div>
+        <div class="stat-label">Categories</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Tabs by Category</h2>
+    <div class="category-list" id="categoryList">
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn" id="categorizeAllBtn">
+        <i class="material-icons">category</i>
+        Categorize All Tabs
+      </button>
+      <button class="btn btn-secondary" id="archiveOldBtn">
+        <i class="material-icons">archive</i>
+        Archive Old Tabs
+      </button>
+      <button class="btn btn-secondary" id="viewDashboardBtn">
+        <i class="material-icons">dashboard</i>
+        View Dashboard
+      </button>
+      
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#" class="footer-link" id="helpLink">
+        <i class="material-icons" style="font-size: 14px;">help_outline</i>
+        Help
+      </a>
+      <a href="#" class="footer-link" id="feedbackLink">
+        <i class="material-icons" style="font-size: 14px;">feedback</i>
+        Feedback
+      </a>
+    </div>
+    <div class="version">v1.0.0</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabTidy Dashboard - Archived Tabs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <h1>TabTidy Dashboard</h1>
+    <i class="material-icons" id="closeBtn">close</i>
+  </div>
+
+  <div class="content">
+    <div class="search-container">
+      <i class="material-icons search-icon">search</i>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search archived tabs...">
+    </div>
+
+    <div class="filter-container" id="filterContainer">
+      <div class="filter-chip active" data-category="all">
+        <i class="material-icons">apps</i>
+        All
+      </div>
+      <div class="filter-chip" data-category="Work">
+        <i class="material-icons">work</i>
+        Work
+      </div>
+      <div class="filter-chip" data-category="Shopping">
+        <i class="material-icons">shopping_cart</i>
+        Shopping
+      </div>
+      <div class="filter-chip" data-category="Research">
+        <i class="material-icons">school</i>
+        Research
+      </div>
+      <div class="filter-chip" data-category="Entertainment">
+        <i class="material-icons">movie</i>
+        Entertainment
+      </div>
+      <div class="filter-chip" data-category="Social Media">
+        <i class="material-icons">people</i>
+        Social Media
+      </div>
+      <div class="filter-chip" data-category="News">
+        <i class="material-icons">feed</i>
+        News
+      </div>
+      <div class="filter-chip" data-category="Read Later">
+        <i class="material-icons">bookmark</i>
+        Read Later
+      </div>
+      <div class="filter-chip" data-category="Other">
+        <i class="material-icons">more_horiz</i>
+        Other
+      </div>
+    </div>
+
+    
+
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-value" id="totalArchived">0</div>
+        <div class="stat-label">Total Archived</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="thisWeek">0</div>
+        <div class="stat-label">This Week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="thisMonth">0</div>
+        <div class="stat-label">This Month</div>
+      </div>
+    </div>
+
+    <div class="tabs-container" id="tabsContainer">
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <i class="material-icons">inbox</i>
+      <h2>No Archived Tabs</h2>
+      <p>Archive tabs to see them here. You can archive old tabs from the extension popup.</p>
+      <button class="btn" id="archiveNowBtn">Archive Tabs Now</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
